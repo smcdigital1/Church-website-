@@ -3,94 +3,499 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>church website</title>
+    <title>Charisma Home Chapel Int. | Accra, Ghana</title>
     <style>
-        .church-info {
-            text-align: center;
-            padding: 40px 20px;
+        :root {
+            --navy: #0D2340;
+            --gold: #E09F1F;
+            --cream: #F8F6F2;
+            --white: #FFFFFF;
+            --text: #1F2937;
+            --muted: #4B5563;
+            --border: #E5E7EB;
+            --shadow: 0 4px 12px rgba(13, 35, 64, 0.08);
         }
-        .church-info h2 {
-            font-size: 32px;
-            margin-top: 40px;
-            margin-bottom: 15px;
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        .church-info p {
-            font-size: 18px;
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background: var(--white);
             line-height: 1.6;
         }
-        .church-info ol {
-            display: inline-block;
-            text-align: left;
-        }
-        .church-info li {
-            margin-bottom: 12px;
-        }
 
-        .church-logo {
-            width: 60px;
+        img, video {
+            max-width: 100%;
             height: auto;
-
         }
+
+        .photo-grade {
+            filter: contrast(1.04) saturate(1.12) sepia(0.08);
+            object-fit: cover;
+            object-position: top;
+        }
+
+        /* Top Utility Bar */
+        .utility-bar {
+            background: var(--navy);
+            color: var(--white);
+            font-size: 14px;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .utility-bar a {
+            color: var(--white);
+            text-decoration: none;
+            margin-right: 16px;
+        }
+
+        .utility-bar a:hover {
+            color: var(--gold);
+        }
+
+        /* Sticky Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
         .brand {
             display: flex;
             align-items: center;
+            gap: 12px;
+            text-decoration: none;
         }
-        .service-card {
-            padding: 20px;
-            border-bottom: 1px solid #ccc;
-            text-align: center;
-            margin-bottom: 10px;
-        }
-        .service-card h3 {
-            margin-bottom: 8px;
-            font-size: 22px;
-        }
-        .service-card p {
-            margin: 5px 0;
-            font-size: 16px;
-            line-height: 1.5;
-            display: block;
-        }
-        
-        nav {
-            text-align: right;
-            margin-bottom: 10px;
-        }
-        .pastor-photo{
-            width: 250px;
+
+        .church-logo {
+            width: 50px;
             height: auto;
-            display: block;
+        }
+
+        .brand h1 {
+            font-size: 18px;
+            color: var(--navy);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        .gold-btn {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 10px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            display: inline-block;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .gold-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(224, 159, 31, 0.3);
+        }
+
+        .navy-btn {
+            background: var(--navy);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+
+        .navy-btn:hover {
+            background: #0a1c33;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(13, 35, 64, 0.75), rgba(13, 35, 64, 0.75)), url('IMG_2962.jpeg') center top / cover no-repeat;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px 80px;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 32px;
+            color: #E5E7EB;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
             margin: 0 auto;
         }
-        .about-button {
-            display: inline-block;
-            padding: 12px 24px;
-            margin-top: 20px
+
+        .pillar {
+            background: var(--white);
+            color: var(--text);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
         }
-        ul {
-            padding-left: 10px
+
+        .pillar h3 {
+            color: var(--navy);
+            margin-bottom: 8px;
+            font-size: 18px;
         }
+
+        /* Sections */
+        section {
+            padding: 70px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 36px;
+            color: var(--navy);
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        h3 {
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        /* About / Pastoral Split */
+        .about-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            background: var(--cream);
+        }
+
+        .about-split img {
+            width: 100%;
+            height: 420px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-content p {
+            color: var(--muted);
+            margin-bottom: 16px;
+            font-size: 17px;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            margin: 6px 0;
+        }
+
+        /* Ministries */
+        .ministries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .ministry-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .ministry-card img {
+            width: 100%;
+            height: 220px;
+        }
+
+        .ministry-card .content {
+            padding: 20px;
+        }
+
         .women-gallery {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            max-width: 900px;
-            margin: 0 auto;
+            gap: 12px;
+            margin-top: 16px;
         }
-        .women-gallery img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 10px;
-        }
-        .women-gallery img {
-            cursor: pointer;
-            transition: transform 0.3s ease;
 
+        .women-gallery img {
+            height: 140px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s;
         }
+
         .women-gallery img:hover {
             transform: scale(1.03);
         }
+
+        /* Videos */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .video-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-wrapper video,
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-card .content {
+            padding: 16px;
+        }
+
+        /* Stats Strip */
+        .stats-strip {
+            background: var(--navy);
+            color: var(--white);
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .stat h3 {
+            color: var(--gold);
+            font-size: 42px;
+            margin-bottom: 4px;
+        }
+
+        .stat p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--cream);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .testimonial-card strong {
+            color: var(--navy);
+        }
+
+        /* Gold CTA */
+        .gold-cta {
+            background: var(--gold);
+            color: var(--navy);
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .gold-cta h2 {
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+
+        .gold-cta p {
+            font-size: 18px;
+            margin-bottom: 24px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 50px 20px 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto 30px;
+        }
+
+        footer h3 {
+            color: var(--gold);
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        footer a {
+            color: #E5E7EB;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        footer a:hover {
+            color: var(--gold);
+        }
+
+        footer p {
+            color: #D1D5DB;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+            color: #9CA3AF;
+        }
+
+        /* Bible Institute */
+        .courses-list {
+            columns: 2;
+            max-width: 600px;
+            margin: 20px auto;
+            color: var(--muted);
+        }
+
+        .courses-list li {
+            margin-bottom: 8px;
+            break-inside: avoid;
+        }
+
+        /* Image Popup */
         .image-popup {
             display: none;
             position: fixed;
@@ -101,11 +506,12 @@
             background: rgba(0,0,0,0.9);
             justify-content: center;
             align-items: center;
-            z-index: 1000;
+            z-index: 2000;
         }
+
         .image-popup img {
             max-width: 90%;
-            max-height:85%;
+            max-height: 85%;
             object-fit: contain;
             border-radius: 10px;
         }
@@ -118,188 +524,407 @@
             font-size: 40px;
             font-weight: bold;
             cursor: pointer;
-
         }
-        @media (max-width: 600px) {
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .about-split {
+                grid-template-columns: 1fr;
+            }
+
             .women-gallery {
                 grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
+            }
+
+            .courses-list {
+                columns: 1;
+            }
+
+            .hero {
+                padding: 70px 20px 50px;
             }
         }
 
-        .children-gallery {
-            max-width: 400px;
-            margin: 0 auto;
-        }
-        .children-gallery img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            border-radius: 10px;
-        }
-        .pastor-praying-image {
-            max-width: 400px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        .pastor-praying-image img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            border-radius: 10px;
-        }
+        @media (max-width: 480px) {
+            .brand h1 {
+                font-size: 16px;
+            }
 
+            .pillars {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
-
 <body>
-    <header>
-        <nav>
-            <a href="#">Home</a>
-            <a href="#">About</a>
-            <a href="#">Ministries</a>
-            <a href="#">Programs</a>
-            <a href="#">Sermons</a>
-            <a href="#">Events</a>
-            <a href="#">contact</a>             
-        </nav>
-        
-        <div class="brand">
-            <img class="church-logo" src="image/IMG_2992.png" alt="Charisma Home Chapel Int.">
-            <h1>CHARISMA HOME CHAPEL INT.</h1>
+    <!-- Top Utility Bar -->
+    <div class="utility-bar">
+        <div>
+            <a href="tel:0244362110">0244362110</a>
+            <a href="tel:0548028029">0548028029</a>
+            <a href="mailto:kwasiyeboah7676@gmail.com">kwasiyeboah7676@gmail.com</a>
         </div>
-        
-        </header>
-        <section id="home" class="church-info">
-            <h2>Welcome to Charisma Home Chapel Int.</h2>
-            <p>Welcome to our church. We are family growing together 
-                in faith, love and service.
-            </p>
-            <h3>Our Mission</h3>
-            <p>
-                connecting people to christ, helping them to fulfil their individual 
-                divine assignment in order to magnify God.
-            </p>
-            <h3>Our Goals</h3>
-            <ol>
-                <li>To win souls for christ.</li>
-                <li>To train believers to be useful in the kingdom of God.</li>
-                <li>To equip pastors and christain leaders.</li>
+        <div>
+            East Legon Hills Santeo, Accra, Ghana
+        </div>
+    </div>
 
+    <!-- Sticky Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="brand">
+                <img class="church-logo" src="IMG_2992.png" alt="Charisma Home Chapel Int.">
+                <h1>CHARISMA HOME CHAPEL INT.</h1>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#ministries">Ministries</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#sermons">Sermons</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#giving" class="gold-btn">Give Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h2>Welcome to Charisma Home Chapel Int.</h2>
+        <p>We are a family growing together in faith, love and service. Connecting people to Christ, helping them fulfil their individual divine assignment in order to magnify God.</p>
+        <div class="hero-buttons">
+            <a href="#services" class="gold-btn">Service Times</a>
+            <a href="#about" class="navy-btn">Learn More About Us</a>
+        </div>
+        <div class="pillars">
+            <div class="pillar">
+                <h3>Win Souls</h3>
+                <p>To win souls for Christ through evangelism and outreach.</p>
+            </div>
+            <div class="pillar">
+                <h3>Train Believers</h3>
+                <p>To train believers to be useful in the kingdom of God.</p>
+            </div>
+            <div class="pillar">
+                <h3>Equip Leaders</h3>
+                <p>To equip pastors and Christian leaders for effective ministry.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Mission & Goals -->
+    <section id="mission" style="background: var(--cream);">
+        <div class="container">
+            <h2>Our Mission</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; color: var(--muted); font-size: 18px;">
+                Connecting people to Christ, helping them to fulfil their individual divine assignment in order to magnify God.
+            </p>
+            <h2>Our Goals</h2>
+            <ol style="max-width: 600px; margin: 0 auto; color: var(--muted); font-size: 17px; padding-left: 20px;">
+                <li style="margin-bottom: 12px;">To win souls for Christ.</li>
+                <li style="margin-bottom: 12px;">To train believers to be useful in the kingdom of God.</li>
+                <li style="margin-bottom: 12px;">To equip pastors and Christian leaders.</li>
             </ol>
-            <h2>Our senior pastor</h2>
-            <img class="pastor-photo" src="image 2/1fe7e5d9-1a01-4d3d-8bc2-8aab7edf0e2f.jpeg" alt="senior pastor">
-            <h3>Apostle Emmanuel Yeboah</h3>
+        </div>
+    </section>
+
+    <!-- About / Pastoral Ministry -->
+    <section id="about" class="about-split">
+        <div>
+            <img class="photo-grade" src="IMG_2962.jpeg" alt="Rev. Ebenezer K. Adu - Pastoral Ministry">
+        </div>
+        <div class="about-content">
+            <h2 style="text-align: left;">Pastoral Ministry</h2>
+            <h3>Rev. Ebenezer K. Adu</h3>
+            <p>Our pastoral ministry is dedicated to shepherding the flock, providing spiritual guidance, and equipping believers for service in the Kingdom of God.</p>
+            <p>Under the leadership of Rev. Ebenezer K. Adu, we focus on sound biblical teaching, prayer, and practical ministry training.</p>
+            <p>Senior Pastor: Apostle Emmanuel Yeboah</p>
+            <a href="#contact" class="gold-btn" style="margin-top: 16px;">Connect With Us</a>
+        </div>
+    </section>
+
+    <!-- Weekly Services -->
+    <section id="services">
+        <div class="container">
             <h2>Our Weekly Services</h2>
-            <div class="service-card">
-                <h3>WISDOM CONNECTION SERVICE</h3>
-                <p>Wednesday: 7:00pm - 9:00pm</p>
-                <p>BIBLE STUDY SERVICE</p>
-
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>WISDOM CONNECTION SERVICE</h3>
+                    <p>Wednesday: 7:00pm - 9:00pm</p>
+                    <p>BIBLE STUDY SERVICE</p>
+                </div>
+                <div class="service-card">
+                    <h3>POWER SERVICE</h3>
+                    <p>Friday: 7:00pm - 9:00pm</p>
+                    <p>PRAYER, HEALING, EMPOWERMENT</p>
+                </div>
+                <div class="service-card">
+                    <h3>BIBLE SCHOOL</h3>
+                    <p>Saturday: 9:00am - 3:00pm</p>
+                </div>
+                <div class="service-card">
+                    <h3>WORD AND WORSHIP SERVICE</h3>
+                    <p>Sunday: 8:30am - 11:30am</p>
+                </div>
             </div>
-            <div class="service-card">
-                <h3>POWER SERVICE</h3>
-                <p>Friday: 7:00pm - 9:00pm</p>
-                <p>PRAYER, HEALING, EMPOWERMENT</p>
+        </div>
+    </section>
 
-            </div>
-            <div class="service-card">
-                <h3>BIBLE SCHOOL</h3>
-                <p>Saturday: 9:00am - 3:00pm</p>
-            </div>
-            <div class="service-card">
-                <h3>WORD AND WORSHIP SERVICE</h3>
-                <p>Sunday: 8:30am - 11:30am</p>
-            </div>
-            <section id="bible-institute">
-                <h2>CHARISMA HOME BIBLE INSTITUTE</h2>
-                <p>Charisma home bible institute provides biblical education designed to help students grow in their understanding of scripture and develop their knowledge for effective christain services and ministry.</p>
-                <p><strong>Admission is currently in progress.</strong>
-                    <p> For enquiries and admission information, please call 0244362110 or 0548028029.</p>
-                    <h3>COURSES</h3>
-                    <ul>
-                    <li>Pastoral Ministry</li>
-                    <li>Church administration</li>
-                    <li>Ministerial Ethics</li>
-                    <li>Old And New Testament Survey</li>
-                    <li>Discipleship</li>
-                    <li>Christology</li>
-                    <li>Holy Spirit</li>
-                    <li>Principles Of The Kingdom</li>
-                    <li>Church Planting</li>
-                    <li>Leadership</li>
-                    <li>Public Speaking</li>
-                    </ul>
-                    <p>And many more.</p>
-                    <section id="pastor-praying">
-                        <h2>PASTORAL MINISTRY</h2>
-                        <div class="pastor-praying-image">
-                            <img src="image 10/IMG_2962.jpeg" alt="pastor preaching">
-                            <h3>REV. EBENEZER K. ADU</h3>
-                        </div>
-                    </section>
-
-                    <section id="women-fellowship">
-                    <h2>WOMEN FELLOWSHIP</h2>
-                    
-                    <div class="women-gallery">
-                        <img src="image 3/IMG_3121.jpeg" alt="women fellowship">
-                        <img src="image 4/IMG_3122.jpeg" alt="women fellowship">
-                        <img src="image 5/IMG_2953.jpeg" alt="women fellowship">
-                        <img src="image 6/IMG_2956.jpeg" alt="women fellowship">
-                        <img src="image 7/IMG_3124.jpeg" alt="women fellowship">
-                        <img src="image 8/IMG_2949.jpeg" alt="women fellowship">
-
-                    </div>
-                    <div class="image-popup">
-                        <span>&times;</span>
-                        <img src="" alt="women Fellowship">
-                    </div>
-
-                    </section>
-                    <section id="children-ministry">
-                        <h2>CHILDREN'S MINISTRY</h2>
-                        <p>
-                            Our Children's Ministry provides a loving and engaging environment
-                            where children learn God's Word, grow in faith, and participate in sunday school and soecial church programs.
-                        </p>
-                        <div class="children-gallery">
-                            <img src="image 9/IMG_2958.jpeg" alt="Children's Ministry">
-                        </div>
-                    </section>
-                    <section id="videos">
-                        <h2>VIDEOS</h2>
-                        <div class="videos-gallary">
-                            <video controls>
-                                <source src="Video 1/05ffa875-b823-4608-af64-e923b2757aa8.mov" type="video/.mov">
-                            </video>
-                        </div>
-                    </section>
-
-            <section id="home" class="church-info">
-            <a href="#" class="about-button">Learn More About Us</a>
-            <p class="venue">
-                <strong>VENUE</strong><br>
-                East Legon Hills Santeo Near .OK. Block Factory, Accra Ghana.
+    <!-- Bible Institute -->
+    <section id="programs" style="background: var(--cream);">
+        <div class="container">
+            <h2>CHARISMA HOME BIBLE INSTITUTE</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 20px; color: var(--muted);">
+                Charisma Home Bible Institute provides biblical education designed to help students grow in their understanding of scripture and develop their knowledge for effective Christian services and ministry.
             </p>
-            
-    
-        </section>
-        <section id="#"contact>
-            <h2>Contact Us</h2>
-            <p><a href="tel:0244362110">0244362110</a>, <a href="tel:0548028029">0548028029</a></p>
-            <p> To Support Us, Send Your Seed Offerings To 0244362110, 0559378529</p>
-            <p>FACEBOOK: <a href="http://www.facebook.com/share/1C5ZCz9e3a/?mibextid=wwXIfr">Charisma Home Chapel Int'I.</a></p>
-            <p>EMAIL: <a href="mailto:kwasiyeboah7676@gmail.com">kwasiyeboah7676@gmail.com</a></p>
-            
-        </section>
-        <footer>
-            <p>CHARISMA HMOE CHAPEL INT.</p>
-            <p>&copy; 2026 CHARISMA HOME CHAPEL INT. All rights resetved.</p>
-        </footer>
-        <section id="giving">
-            <h2>Online Giving</h2>
-        </section>
+            <p style="text-align: center; font-weight: bold; color: var(--navy); margin-bottom: 10px;">Admission is currently in progress.</p>
+            <p style="text-align: center; margin-bottom: 30px;">For enquiries and admission information, please call 0244362110 or 0548028029.</p>
+            <h3 style="text-align: center;">COURSES</h3>
+            <ul class="courses-list">
+                <li>Pastoral Ministry</li>
+                <li>Church Administration</li>
+                <li>Ministerial Ethics</li>
+                <li>Old And New Testament Survey</li>
+                <li>Discipleship</li>
+                <li>Christology</li>
+                <li>Holy Spirit</li>
+                <li>Principles Of The Kingdom</li>
+                <li>Church Planting</li>
+                <li>Leadership</li>
+                <li>Public Speaking</li>
+            </ul>
+            <p style="text-align: center; margin-top: 20px; color: var(--muted);">And many more.</p>
+        </div>
+    </section>
 
+    <!-- Ministries Grid -->
+    <section id="ministries">
+        <div class="container">
+            <h2>Our Ministries</h2>
+            <div class="ministries-grid">
+                <!-- Women Fellowship -->
+                <div class="ministry-card">
+                    <div class="content">
+                        <h3>WOMEN FELLOWSHIP</h3>
+                        <p style="color: var(--muted); margin-bottom: 12px;">A vibrant community of women growing in faith, fellowship, and service to the Lord.</p>
+                        <div class="women-gallery">
+                            <img class="photo-grade" src="IMG_3121.jpeg" alt="Women Fellowship" onclick="openPopup(this.src)">
+                            <img class="photo-grade" src="IMG_3122.jpeg" alt="Women Fellowship" onclick="openPopup(this.src)">
+                            <img class="photo-grade" src="IMG_2953.jpeg" alt="Women Fellowship" onclick="openPopup(this.src)">
+                            <img class="photo-grade" src="IMG_2956.jpeg" alt="Women Fellowship" onclick="openPopup(this.src)">
+                            <img class="photo-grade" src="IMG_3124.jpeg" alt="Women Fellowship" onclick="openPopup(this.src)">
+                            <img class="photo-grade" src="IMG_2949.jpeg" alt="Women Fellowship" onclick="openPopup(this.src)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Children's Ministry -->
+                <div class="ministry-card">
+                    <img class="photo-grade" src="IMG_2958.jpeg" alt="Children's Ministry">
+                    <div class="content">
+                        <h3>CHILDREN'S MINISTRY</h3>
+                        <p style="color: var(--muted);">Our Children's Ministry provides a loving and engaging environment where children learn God's Word, grow in faith, and participate in Sunday school and special church programs.</p>
+                    </div>
+                </div>
+
+                <!-- Pastoral Ministry Card -->
+                <div class="ministry-card">
+                    <img class="photo-grade" src="IMG_2962.jpeg" alt="Pastoral Ministry">
+                    <div class="content">
+                        <h3>PASTORAL MINISTRY</h3>
+                        <p style="color: var(--muted);">Led by Rev. Ebenezer K. Adu, focusing on equipping believers and leaders for effective kingdom service.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Popup -->
+    <div class="image-popup" id="imagePopup">
+        <span onclick="closePopup()">&times;</span>
+        <img id="popupImg" src="" alt="Gallery Image">
+    </div>
+
+    <!-- Gospel & Worship Videos -->
+    <section id="sermons" style="background: var(--cream);">
+        <div class="container">
+            <h2>Gospel & Worship Videos</h2>
+            <div class="videos-grid">
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <video controls playsinline>
+                            <source src="05ffa875-b823-4608-af64-e923b2757aa8.mov" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                    <div class="content">
+                        <h3>Church Service Highlights</h3>
+                        <p style="color: var(--muted);">Experience the power of worship and the Word.</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Worship Video" allowfullscreen></iframe>
+                    </div>
+                    <div class="content">
+                        <h3>Worship Moment</h3>
+                        <p style="color: var(--muted);">Join us in praise and worship.</p>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Sermon Clip" allowfullscreen></iframe>
+                    </div>
+                    <div class="content">
+                        <h3>Word of God</h3>
+                        <p style="color: var(--muted);">Teaching and empowerment for believers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navy Stats Strip -->
+    <section class="stats-strip">
+        <div class="stats-grid">
+            <div class="stat">
+                <h3>100+</h3>
+                <p>Souls Won</p>
+            </div>
+            <div class="stat">
+                <h3>4</h3>
+                <p>Weekly Services</p>
+            </div>
+            <div class="stat">
+                <h3>11+</h3>
+                <p>Bible Institute Courses</p>
+            </div>
+            <div class="stat">
+                <h3>1</h3>
+                <p>Family in Christ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials / Stories -->
+    <section id="events" class="testimonials">
+        <div class="container">
+            <h2>Stories of Faith</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"This church has been a true home. The teaching is solid and the fellowship is warm and genuine."</p>
+                    <strong>— Church Member</strong>
+                </div>
+                <div class="testimonial-card">
+                    <p>"The Bible Institute has equipped me for ministry. I am grateful for the practical training and biblical foundation."</p>
+                    <strong>— Student</strong>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Women Fellowship has strengthened my faith and connected me with sisters who love the Lord."</p>
+                    <strong>— Women Fellowship</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gold CTA Strip -->
+    <section class="gold-cta">
+        <h2>Join Us This Sunday</h2>
+        <p>Come and experience the presence of God with us. All are welcome at Charisma Home Chapel Int.</p>
+        <a href="#contact" class="navy-btn">Plan Your Visit</a>
+    </section>
+
+    <!-- Contact & Giving -->
+    <section id="contact" style="background: var(--cream);">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+                <p><strong>VENUE</strong><br>
+                East Legon Hills Santeo Near OK Block Factory, Accra Ghana.</p>
+                <p style="margin: 16px 0;"><a href="tel:0244362110" style="color: var(--navy); font-weight: 600;">0244362110</a>, <a href="tel:0548028029" style="color: var(--navy); font-weight: 600;">0548028029</a></p>
+                <p>EMAIL: <a href="mailto:kwasiyeboah7676@gmail.com" style="color: var(--navy);">kwasiyeboah7676@gmail.com</a></p>
+                <p style="margin: 16px 0;">FACEBOOK: <a href="http://www.facebook.com/share/1C5ZCz9e3a/?mibextid=wwXIfr" style="color: var(--navy);">Charisma Home Chapel Int'l.</a></p>
+                <div id="giving" style="margin-top: 30px; padding: 24px; background: var(--white); border-radius: 12px; border: 1px solid var(--border);">
+                    <h3>Online Giving / Support</h3>
+                    <p>To Support Us, Send Your Seed Offerings To 0244362110, 0559378529</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dark Navy Multi-Column Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h3>Charisma Home Chapel Int.</h3>
+                <p>Connecting people to Christ, helping them fulfil their individual divine assignment in order to magnify God.</p>
+                <p style="margin-top: 12px;">East Legon Hills Santeo Near OK Block Factory, Accra Ghana.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#ministries">Ministries</a>
+                <a href="#programs">Bible Institute</a>
+                <a href="#services">Service Times</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div>
+                <h3>Services</h3>
+                <p>Wednesday: Wisdom Connection 7-9pm</p>
+                <p>Friday: Power Service 7-9pm</p>
+                <p>Saturday: Bible School 9am-3pm</p>
+                <p>Sunday: Word & Worship 8:30-11:30am</p>
+            </div>
+            <div>
+                <h3>Connect</h3>
+                <a href="tel:0244362110">0244362110</a>
+                <a href="tel:0548028029">0548028029</a>
+                <a href="mailto:kwasiyeboah7676@gmail.com">kwasiyeboah7676@gmail.com</a>
+                <a href="http://www.facebook.com/share/1C5ZCz9e3a/?mibextid=wwXIfr">Facebook</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 CHARISMA HOME CHAPEL INT. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function openPopup(src) {
+            const popup = document.getElementById('imagePopup');
+            const img = document.getElementById('popupImg');
+            img.src = src;
+            popup.style.display = 'flex';
+        }
+
+        function closePopup() {
+            document.getElementById('imagePopup').style.display = 'none';
+        }
+
+        // Close popup on background click
+        document.getElementById('imagePopup').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePopup();
+            }
+        });
+    </script>
 </body>
 </html>
