@@ -189,24 +189,27 @@
             position: absolute;
             top: 16px;
             left: 20px;
-            font-size: 15px;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 17px;
             font-weight: 600;
-            color: var(--navy);
+            letter-spacing: 0.4px;
+            color: var(--white);
             z-index: 10;
-            background: rgba(248, 246, 242, 0.92);
-            padding: 6px 12px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
+            background: var(--navy);
+            padding: 8px 16px;
+            border-radius: 8px;
+            border-left: 4px solid var(--gold);
+            box-shadow: var(--shadow);
         }
 
         .live-datetime span {
-            color: var(--gold);
-            font-weight: 700;
+            color: var(--white);
+            font-weight: 600;
         }
 
         .hero-inner {
             max-width: 1100px;
-            margin: 60px auto 0;
+            margin: 64px auto 0;
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 40px;
@@ -408,7 +411,10 @@
             padding-bottom: 56.25%;
             height: 0;
             overflow: hidden;
-            background: #f3f4f6;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .video-wrapper video {
@@ -607,7 +613,7 @@
 
             .hero-inner {
                 grid-template-columns: 1fr;
-                margin-top: 70px;
+                margin-top: 72px;
             }
 
             .hero-text h2 {
@@ -627,10 +633,10 @@
             }
 
             .live-datetime {
-                font-size: 13px;
-                top: 10px;
-                left: 10px;
-                padding: 4px 8px;
+                font-size: 15px;
+                top: 12px;
+                left: 12px;
+                padding: 7px 14px;
             }
         }
 
@@ -854,19 +860,19 @@
         <div class="container">
             <h2>Gospel & Worship Videos</h2>
             <div class="videos-grid">
+                <!-- Replace "your-video.mp4" with any video file uploaded to your root folder (under 25 MB) -->
                 <div class="video-card">
                     <div class="video-wrapper">
-                        <video controls playsinline>
-                            <source src="05ffa875-b823-4608-af64-e923b2757aa8.mov" type="video/mp4">
+                        <video controls playsinline preload="metadata">
+                            <source src="your-video.mp4" type="video/mp4">
                             Your browser does not support the video tag.
                         </video>
                     </div>
                     <div class="content">
                         <h3>Church Service Highlights</h3>
-                        <p style="color: var(--muted);">Experience the power of worship and the Word.</p>
+                        <p style="color: var(--muted);">Upload your video file to the repository root and update the filename here to display it.</p>
                     </div>
                 </div>
-                <!-- Add your own video cards here later -->
             </div>
         </div>
     </section>
