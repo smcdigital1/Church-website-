@@ -40,6 +40,32 @@
             object-position: top;
         }
 
+        /* Transparent Pastor Cutouts */
+        .pastor-cutout {
+            object-fit: contain;
+            object-position: top center;
+            filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.18));
+            background: transparent;
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Growing Entrance Animation */
+        @keyframes growIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .grow-in {
+            animation: growIn 1.2s ease-out forwards;
+        }
+
         /* Top Utility Bar */
         .utility-bar {
             background: var(--navy);
@@ -151,34 +177,71 @@
             background: #0a1c33;
         }
 
-        /* Hero Section */
+        /* Hero Section – clean background, no dark overlay */
         .hero {
-            background: linear-gradient(rgba(13, 35, 64, 0.75), rgba(13, 35, 64, 0.75)), url('IMG_2962.jpeg') center top / cover no-repeat;
-            color: var(--white);
-            text-align: center;
-            padding: 100px 20px 80px;
+            background: var(--cream);
+            color: var(--navy);
+            padding: 40px 20px 80px;
+            position: relative;
         }
 
-        .hero h2 {
-            font-size: 48px;
+        .live-datetime {
+            position: absolute;
+            top: 16px;
+            left: 20px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--navy);
+            z-index: 10;
+            background: rgba(248, 246, 242, 0.92);
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .live-datetime span {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .hero-inner {
+            max-width: 1100px;
+            margin: 60px auto 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text h2 {
+            font-size: 46px;
             font-weight: 800;
             margin-bottom: 16px;
-            line-height: 1.2;
+            line-height: 1.15;
+            color: var(--navy);
         }
 
-        .hero p {
-            font-size: 20px;
-            max-width: 700px;
-            margin: 0 auto 32px;
-            color: #E5E7EB;
+        .hero-text p {
+            font-size: 19px;
+            max-width: 540px;
+            margin-bottom: 28px;
+            color: var(--text);
         }
 
         .hero-buttons {
             display: flex;
             gap: 16px;
-            justify-content: center;
             flex-wrap: wrap;
-            margin-bottom: 60px;
+            margin-bottom: 40px;
+        }
+
+        .hero-photo {
+            text-align: center;
+        }
+
+        .hero-photo img {
+            max-height: 480px;
+            width: auto;
         }
 
         .pillars {
@@ -186,7 +249,7 @@
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 20px;
             max-width: 1000px;
-            margin: 0 auto;
+            margin: 50px auto 0;
         }
 
         .pillar {
@@ -196,6 +259,7 @@
             border-radius: 12px;
             box-shadow: var(--shadow);
             text-align: center;
+            border: 1px solid var(--border);
         }
 
         .pillar h3 {
@@ -227,20 +291,22 @@
             margin-bottom: 12px;
         }
 
-        /* About / Pastoral Split */
+        /* About / Pastoral Ministry – transparent cutout */
         .about-split {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 50px;
             align-items: center;
-            background: var(--cream);
+            background: var(--white);
         }
 
-        .about-split img {
-            width: 100%;
-            height: 420px;
-            border-radius: 12px;
-            box-shadow: var(--shadow);
+        .about-photo {
+            text-align: center;
+        }
+
+        .about-photo img {
+            max-height: 460px;
+            width: auto;
         }
 
         .about-content p {
@@ -339,13 +405,13 @@
 
         .video-wrapper {
             position: relative;
-            padding-bottom: 56.25%; /* 16:9 */
+            padding-bottom: 56.25%;
             height: 0;
             overflow: hidden;
+            background: #f3f4f6;
         }
 
-        .video-wrapper video,
-        .video-wrapper iframe {
+        .video-wrapper video {
             position: absolute;
             top: 0;
             left: 0;
@@ -539,7 +605,12 @@
                 gap: 12px;
             }
 
-            .hero h2 {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                margin-top: 70px;
+            }
+
+            .hero-text h2 {
                 font-size: 32px;
             }
 
@@ -555,8 +626,11 @@
                 columns: 1;
             }
 
-            .hero {
-                padding: 70px 20px 50px;
+            .live-datetime {
+                font-size: 13px;
+                top: 10px;
+                left: 10px;
+                padding: 4px 8px;
             }
         }
 
@@ -608,12 +682,24 @@
 
     <!-- Hero Section -->
     <section id="home" class="hero">
-        <h2>Welcome to Charisma Home Chapel Int.</h2>
-        <p>We are a family growing together in faith, love and service. Connecting people to Christ, helping them fulfil their individual divine assignment in order to magnify God.</p>
-        <div class="hero-buttons">
-            <a href="#services" class="gold-btn">Service Times</a>
-            <a href="#about" class="navy-btn">Learn More About Us</a>
+        <div class="live-datetime" id="liveDatetime">
+            <span id="liveDate">Loading...</span> &nbsp;|&nbsp; <span id="liveTime">--:--:--</span>
         </div>
+
+        <div class="hero-inner">
+            <div class="hero-text">
+                <h2>Welcome to Charisma Home Chapel Int.</h2>
+                <p>We are a family growing together in faith, love and service. Connecting people to Christ, helping them fulfil their individual divine assignment in order to magnify God.</p>
+                <div class="hero-buttons">
+                    <a href="#services" class="gold-btn">Service Times</a>
+                    <a href="#about" class="navy-btn">Learn More About Us</a>
+                </div>
+            </div>
+            <div class="hero-photo">
+                <img class="pastor-cutout grow-in" src="senior-pastor.png" alt="Senior Pastor - Apostle Emmanuel Yeboah">
+            </div>
+        </div>
+
         <div class="pillars">
             <div class="pillar">
                 <h3>Win Souls</h3>
@@ -648,8 +734,8 @@
 
     <!-- About / Pastoral Ministry -->
     <section id="about" class="about-split">
-        <div>
-            <img class="photo-grade" src="IMG_2962.jpeg" alt="Rev. Ebenezer K. Adu - Pastoral Ministry">
+        <div class="about-photo">
+            <img class="pastor-cutout" src="pastor-preaching.png" alt="Rev. Ebenezer K. Adu - Pastoral Ministry">
         </div>
         <div class="about-content">
             <h2 style="text-align: left;">Pastoral Ministry</h2>
@@ -780,24 +866,7 @@
                         <p style="color: var(--muted);">Experience the power of worship and the Word.</p>
                     </div>
                 </div>
-                <div class="video-card">
-                    <div class="video-wrapper">
-                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Worship Video" allowfullscreen></iframe>
-                    </div>
-                    <div class="content">
-                        <h3>Worship Moment</h3>
-                        <p style="color: var(--muted);">Join us in praise and worship.</p>
-                    </div>
-                </div>
-                <div class="video-card">
-                    <div class="video-wrapper">
-                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Sermon Clip" allowfullscreen></iframe>
-                    </div>
-                    <div class="content">
-                        <h3>Word of God</h3>
-                        <p style="color: var(--muted);">Teaching and empowerment for believers.</p>
-                    </div>
-                </div>
+                <!-- Add your own video cards here later -->
             </div>
         </div>
     </section>
@@ -908,6 +977,19 @@
     </footer>
 
     <script>
+        // Live Date and Time
+        function updateDateTime() {
+            const now = new Date();
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateStr = now.toLocaleDateString(undefined, dateOptions);
+            const timeStr = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            document.getElementById('liveDate').textContent = dateStr;
+            document.getElementById('liveTime').textContent = timeStr;
+        }
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+
+        // Image Popup
         function openPopup(src) {
             const popup = document.getElementById('imagePopup');
             const img = document.getElementById('popupImg');
@@ -919,7 +1001,6 @@
             document.getElementById('imagePopup').style.display = 'none';
         }
 
-        // Close popup on background click
         document.getElementById('imagePopup').addEventListener('click', function(e) {
             if (e.target === this) {
                 closePopup();
